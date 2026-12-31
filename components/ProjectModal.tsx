@@ -10,17 +10,19 @@ import { techIconMap } from "./navPages/Projects";
 interface ProjectModalProps {
   title: string;
   description: string;
-  thumbnail: string;
+  points: string[];
+  thumbnail?: string;
   techStack: string[];
   gradient: string;
   github: string;
-  live: string;
+  live?: string;
   onClose: () => void;
 }
 
 export default function ProjectModal({
   title,
   description,
+  points,
   thumbnail,
   techStack,
   gradient,
@@ -59,7 +61,7 @@ export default function ProjectModal({
         tiltMaxAngleX={10}
         tiltMaxAngleY={10}
         glareEnable={false}
-        className="relative w-full max-w-3xl rounded-xl overflow-hidden group transition-all duration-300"
+        className="relative w-full max-w-3xl max-h-[90vh] rounded-xl overflow-y-auto group transition-all duration-300"
         style={{
           ...(isDarkMode ? lightShadow : darkShadow),
           background: `radial-gradient(circle at 50% 0%, ${gradient})`,
@@ -80,27 +82,37 @@ export default function ProjectModal({
           </h2>
           <p className="text-sm sm:text-base text-white/80">{description}</p>
 
+          <ul className="list-disc pl-4 space-y-2 text-sm text-white/90">
+            {points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+
           {/* Image */}
-          <div className="relative w-full min-h-[200px] sm:min-h-[420px] flex justify-center rounded-2xl">
-            <Image
-              src={thumbnail}
-              alt="project"
-              fill
-              className="rounded-2xl w-[90%] sm:w-[80%] md:w-[400px]"
-            />
-          </div>
+          {thumbnail && (
+            <div className="relative w-full shrink-0 min-h-[200px] sm:min-h-[420px] flex justify-center rounded-2xl">
+              <Image
+                src={thumbnail}
+                alt={`${title} screenshot`}
+                fill
+                className="rounded-2xl object-contain"
+              />
+            </div>
+          )}
 
           {/* Links & Tech Stack */}
           <div className="flex flex-col md:flex-row items-center justify-between mt-4 gap-4">
             <div className="flex flex-wrap justify-center sm:justify-start gap-3">
-              <a
-                href={live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 bg-black font-semibold px-4 py-2 rounded-3xl hover:opacity-80 transition"
-              >
-                <ExternalLink size={18} /> Live Preview
-              </a>
+              {live && (
+                <a
+                  href={live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 bg-black font-semibold px-4 py-2 rounded-3xl hover:opacity-80 transition"
+                >
+                  <ExternalLink size={18} /> Live Preview
+                </a>
+              )}
               <a
                 href={github}
                 target="_blank"

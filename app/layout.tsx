@@ -14,7 +14,7 @@ import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
   title: "Ayush Das | Portfolio",
-  description: "My First Portfolio",
+  description: "Ayush Das, final-year IT student at IIIT Una and former SDE intern at Amazon. Projects in AI agents and full-stack web.",
   
 };
 

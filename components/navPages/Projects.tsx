@@ -1,60 +1,62 @@
 import { Heart } from "lucide-react";
 import React, { JSX, useState } from "react";
 import ProjectCard from "../ProjectCard";
-import ProjectModal from "../ProjectModal"; // ⬅️ You must have this file
+import ProjectModal from "../ProjectModal";
 import { jetbrainsMono } from "@/app/font";
 
 import { FaReact, FaNodeJs } from "react-icons/fa";
-import { SiMongodb, SiExpress, SiTypescript, SiNextdotjs, SiPostgresql } from "react-icons/si";
+import { SiMongodb, SiExpress, SiTypescript, SiNextdotjs, SiPostgresql, SiPython, SiFastapi, SiSolana } from "react-icons/si";
 
 export const techIconMap: Record<string, JSX.Element> = {
   react: <FaReact className="text-cyan-300" />,
   node: <FaNodeJs className="text-green-500" />,
-  express: <SiExpress className="text-white" />,
+  express: <SiExpress className="text-zinc-900 dark:text-white" />,
   mongo: <SiMongodb className="text-green-400" />,
   ts: <SiTypescript className="text-blue-500" />,
-  next: <SiNextdotjs className="text-white" />,
+  next: <SiNextdotjs className="text-zinc-900 dark:text-white" />,
   postgres: <SiPostgresql className="text-sky-500" />,
+  python: <SiPython className="text-yellow-500" />,
+  fastapi: <SiFastapi className="text-teal-500" />,
+  solana: <SiSolana className="text-purple-500" />,
 };
 
 const projects = [
   {
     title: "DeFAI",
-    description: "A DeFi AI Agent platform enabling blockchain transactions via natural language prompts",
+    description: "Natural-language DeFi agent on Solana",
+    points: [
+      "Built an AI agent that turns plain-English prompts into Solana transfers, swaps and trigger orders via Phantom",
+      "Orchestrated tool calls with LangGraph, validated each transaction before signing, and built a streaming chat UI",
+    ],
     thumbnail: "/project4.png",
-    techStack: ["react", "node", "express"],
+    techStack: ["react", "ts", "node", "express", "mongo", "solana"],
     gradient: "#51fbfb, rgb(13, 1, 60)",
     github: "https://github.com/Ayushdas1904/Defai",
     live: "https://defai-chi.vercel.app/",
   },
   {
-    title: "ADfluence",
-    description: "A creator brand collaboration website",
+    title: "InterVu",
+    description: "AI mock-interview platform (co-built)",
+    points: [
+      "Built AI agents that research real interviews for a company and role, then run an adaptive, scored mock interview",
+      "Added resume-aware questions, voice mode, a code editor, shareable reports, token auth, streaming and CI",
+    ],
+    techStack: ["python", "fastapi", "postgres", "next"],
+    gradient: "#e8390d, rgb(13, 1, 60)",
+    github: "https://github.com/Ayushdas1904/InterVu",
+  },
+  {
+    title: "Adfluence",
+    description: "Creator–brand collaboration platform",
+    points: [
+      "Built a marketplace where brands find YouTube creators using stats pulled via YouTube OAuth, chat in real time and pay through Stripe",
+    ],
     thumbnail: "/project1.png",
     techStack: ["ts", "next", "mongo"],
     gradient: "#ff7e5f, #0b1020",
     github: "https://github.com/Ayushdas1904/Adfluence",
     live: "https://adfluence-eosin.vercel.app/",
   },
-  {
-    title: "FitBuddy",
-    description: "Your personal fitness companion",
-    thumbnail: "/project2.png",
-    techStack: ["ts", "node", "express", "mongo"],
-    gradient: "#14f195, rgb(13, 1, 60)",
-    github: "https://github.com/Ayushdas1904/FitBuddy",
-    live: "https://fit-buddy-2004.vercel.app/",
-  },
-  {
-    title: "Prolingo",
-    description: "A Duolingo-inspired app for programming languages",
-    thumbnail: "/project3.png",
-    techStack: ["ts", "node", "postgres"],
-    gradient: "#64e, rgb(13, 1, 60)",
-    github: "https://github.com/Ayushdas1904/Hack-5.0-ProLingo",
-    live: "https://prolingo-alpha.vercel.app/",
-  },
-  
 ];
 
 export function Projects() {

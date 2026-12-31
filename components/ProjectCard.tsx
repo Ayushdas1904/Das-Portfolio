@@ -5,7 +5,7 @@ import { techIconMap } from "./navPages/Projects";
 interface ProjectCardProps {
     title: string;
     description: string;
-    thumbnail: string;
+    thumbnail?: string;
     techStack: string[];
     gradient: string;
     onClick?: () => void;
@@ -79,15 +79,19 @@ export default function ProjectCard({
             </div>
 
             {/* Thumbnail */}
-            <div className="relative bottom-[-50px] w-full flex justify-center items-end z-10 max-h-[180px] sm:max-h-[300px] md:max-h-none">
-                <Image
-                    src={thumbnail}
-                    alt="project"
-                    width={400}
-                    height={300}
-                    className="duration-500 group-hover:-translate-y-4 object-contain rounded-t-2xl w-[80%]"
-                />
-            </div>
+            {thumbnail ? (
+                <div className="relative bottom-[-50px] w-full flex justify-center items-end z-10 max-h-[180px] sm:max-h-[300px] md:max-h-none">
+                    <Image
+                        src={thumbnail}
+                        alt={`${title} screenshot`}
+                        width={400}
+                        height={300}
+                        className="duration-500 group-hover:-translate-y-4 object-contain rounded-t-2xl w-[80%]"
+                    />
+                </div>
+            ) : (
+                <div className="h-6" />
+            )}
         </div>
     );
 }

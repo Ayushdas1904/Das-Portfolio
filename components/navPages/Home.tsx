@@ -50,7 +50,7 @@ export function Home() {
                     <span className="tailwind-wrapper mt-4 text-lg sm:text-3xl font-medium block text-left text-zinc-800 dark:text-zinc-200">
                         <Typewriter
                             options={{
-                                strings: ['FULL STACK DEVELOPER', 'IT STUDENT'],
+                                strings: ['SOFTWARE DEVELOPER', 'FULL STACK DEVELOPER', 'FINAL-YEAR IT STUDENT'],
                                 autoStart: true,
                                 loop: true,
                                 delay: 20,
@@ -59,17 +59,15 @@ export function Home() {
                         />
                     </span>
 
+                    <p className="mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+                        B.Tech IT at IIIT Una (2023 – 2027). Software Development Engineer Intern at Amazon, Jul – Dec 2026.
+                    </p>
+
                     <div className="flex flex-wrap gap-4 items-center">
                         <Socials />
                         <InteractiveHoverButton onClick={handleDownload} />
                     </div>
 
-
-                    {/* <p
-                        className={`mt-4 text-sm sm:text-lg dark:text-zinc-500 text-justify leading-relaxed ${jetbrainsMono.className}`}
-                    >
-                        B.Tech IT student at IIIT Una. MERN stack developer building practical projects and improving problem-solving with DSA in C++.
-                    </p> */}
                 </div>
 
                 {/* Image Section */}
