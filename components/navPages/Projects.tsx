@@ -35,12 +35,25 @@ const projects = [
     live: "https://defai-chi.vercel.app/",
   },
   {
+    title: "ProLingo",
+    description: "Gamified platform for learning programming",
+    points: [
+      "Built interactive programming quizzes with gamification and progress tracking",
+      "Led a 3-member team to deliver the platform in 36 hours at Hack 5.0, NIT Hamirpur",
+    ],
+    thumbnail: "/project3.png",
+    techStack: ["next", "react", "postgres"],
+    gradient: "#41d1a6, rgb(13, 1, 60)",
+    github: "https://github.com/Ayushdas1904/Hack-5.0-ProLingo",
+  },
+  {
     title: "InterVu",
     description: "AI mock-interview platform (co-built)",
     points: [
       "Built AI agents that research real interviews for a company and role, then run an adaptive, scored mock interview",
       "Added resume-aware questions, voice mode, a code editor, shareable reports, token auth, streaming and CI",
     ],
+    thumbnail: "/project5.png",
     techStack: ["python", "fastapi", "postgres", "next"],
     gradient: "#e8390d, rgb(13, 1, 60)",
     github: "https://github.com/Ayushdas1904/InterVu",

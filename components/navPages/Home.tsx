@@ -8,6 +8,7 @@ import { jetbrainsMono } from '@/app/font';
 import Image from 'next/image';
 import AyushImg from "@/public/Ayush.jpg";
 import AyushImg2 from "@/public/Ayush2.jpeg"
+import AyushImg3 from "@/public/Ayush3.png"
 import { MapPin } from 'lucide-react';
 import Socials from '../Socials';
 import { InteractiveHoverButton } from '../ui/interactive-hover-button';
@@ -59,9 +60,9 @@ export function Home() {
                         />
                     </span>
 
-                    <p className="mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    {/* <p className="mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
                         B.Tech IT at IIIT Una (2023 – 2027). Software Development Engineer Intern at Amazon, Jul – Dec 2026.
-                    </p>
+                    </p> */}
 
                     <div className="flex flex-wrap gap-4 items-center">
                         <Socials />
